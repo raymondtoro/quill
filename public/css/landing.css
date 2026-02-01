@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: white;
+}
+
+/* ------------------------------- */
+/* HERO SECTION */
+/* ------------------------------- */
+.hero-section {
+    width: 100%;
+    padding-top: 20px;
+    background: ( white);
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* TOP BANNER */
+.top-banner {
+    width: 100%;
+    padding: 8px 0;
+    background: #FAB95B;
+   
+}
+
+/* HERO TEXT */
+.hero-content h1 {
+    margin-top: 50px;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #222;
+}
+
+.hero-desc {
+    margin-top: 18px;
+    color: #555;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.hero-desc span {
+    font-weight: 700;
+    color: #1e2a44;
+}
+
+
+
+/* SEARCH BUTTON */
+.search-btn {
+    background: #1e2a44;
+    padding: 14px 30px;
+    margin-top: 60px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* BOOKS */
+.book-row {
+    position: relative;
+    margin-top: 40px;
+    height: 280px;
+}
+
+.book {
+    height: 300px;
+    position: absolute;
+    bottom: 0;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+}
+
+.book-left {
+    left: 8%;
+    transform: rotate(-12deg);
+}
+
+.book-mid-1 {
+    left: 28%;
+    transform: rotate(-4deg);
+}
+
+.book-mid-2 {
+    right: 28%;
+    transform: rotate(3deg);
+}
+
+.book-right {
+    right: 8%;
+    transform: rotate(11deg);
+}

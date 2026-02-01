@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --primary: #1e2a44;
+  --dark: #0b1033;
+}
+
+body {
+  margin: 30px;
+  font-family: Inter, sans-serif;
+  background: #ffffff;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  min-height: 600px; /* optional */
+  margin: auto;
+  display: flex;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+
+/* LEFT */
+.auth-left {
+  width: 45%;
+  padding: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.auth-card {
+  width: 100%;
+}
+
+.logo {
+  height: 36px;
+  margin-bottom: 30px;
+}
+
+h1 {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 10px 0 30px;
+  color: #666;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input {
+  width: 90%;
+  padding: 14px;
+  margin: 8px 0 20px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.divider {
+  text-align: center;
+  margin: 30px 0;
+  color: #aaa;
+}
+
+
+.register {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.register a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* RIGHT */
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eeeee0;
+  perspective: 1000px;
+}
+
+/* BOOK */
+.book {
+  position: absolute;
+  top: 50%;
+  right: 15%;
+  width: 260px;
+  height: 300px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+
+
+/* HOVER OPEN */
+.book:hover .cover,
+.book:hover .page:not(.last-page) {
+  transform: rotateX(10deg) rotateY(-180deg);
+}
+
+
+.book:hover .page:nth-child(2) { transition-duration: 6s; }
+.book:hover .page:nth-child(3) { transition-duration: 5.6s; }
+.book:hover .page:nth-child(4) { transition-duration: 5.2s; }
+.book:hover .page:nth-child(5) { transition-duration: 4.8s; }
+.book:hover .page:nth-child(6) { transition-duration: 4.4s; }
+
+/* COVER */
+.cover {
+  height: 300px;
+  width: 260px;
+  background: #f6b860;
+  position: absolute;
+  border-radius: 2px 20px 20px 2px;
+  box-shadow: 1px 1px 10px gray;
+  transform-origin: center left;
+  transform: rotateX(10deg);
+  transition: all 3s;
+  z-index: 1;
+}
+
+/* BACK COVER */
+.back-cover {
+  height: 300px;
+  width: 260px;
+  background: #f6b860;
+  position: absolute;
+  border-radius: 2px 20px 20px 2px;
+  transform: rotateX(10deg);
+  z-index: -2;
+}
+
+/* PAGES */
+.page,
+.last-page {
+  height: 280px;
+  width: 250px;
+  background: white;
+  position: absolute;
+  border-radius: 2px 10px 10px 2px;
+  transform-origin: center left;
+  transform: rotateX(10deg);
+  transition: all 3s;
+  z-index: -1;
+}
+.page {
+  transform: rotateX(10deg) translateZ(-1px);
+}
+
+
+/* PAGE STACK DELAYS */
+.page:nth-child(2) { transition-duration: 3s; }
+.page:nth-child(3) { transition-duration: 2.6s; }
+.page:nth-child(4) { transition-duration: 2.2s; }
+.page:nth-child(5) { transition-duration: 1.8s; }
+.page:nth-child(6) { transition-duration: 1.4s; }
+
+/* LAST PAGE CONTENT */
+.last-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.last-page img {
+  width: 150px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+.last-page h2 {
+  text-align: center;
+  font-size: 32px;
+}
+@keyframes float {
+  0%   { transform: translateY(-50%) rotateY(-25deg); }
+  50%  { transform: translateY(-58%) rotateY(-25deg); }
+  100% { transform: translateY(-50%) rotateY(-25deg); }
+}
+
+.book {
+  animation: float 6s ease-in-out infinite;
+}
+
+.auth-error{
+  background:#fee2e2;
+  border:1px solid #fecaca;
+  color:#b91c1c;
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  animation:shake .35s ease;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  50%{transform:translateX(4px)}
+  75%{transform:translateX(-4px)}
+  100%{transform:translateX(0)}
+}

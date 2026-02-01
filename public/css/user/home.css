@@ -1,0 +1,202 @@
+body {
+  background: #fffaf3;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+.container {
+  padding: 32px 40px;
+}
+
+/* Layout */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+}
+
+.hero h1 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.hero h2 {
+  color: #f59e0b;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Search */
+.search-box {
+  margin-top: 12px;
+  background: white;
+  padding: 14px 18px;
+  border-radius: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  max-width: 520px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+}
+.search-box i {
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+
+/* Explore */
+.explore-title {
+  margin: 22px 0 12px;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #f3f4f6;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tab.active {
+  background: #f59e0b;
+  color: white;
+}
+
+/* Book Grid */
+.books {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.book-card {
+  background: white;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: .25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.book-card img {
+  width: 100%;
+  max-width: 130px;
+  aspect-ratio: 2/3;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.book-card h4 {
+  margin: 4px 0 2px;
+  font-size: 14px;
+}
+
+.book-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.stars {
+  color: #f59e0b;
+  font-size: 12px;
+}
+
+/* Sidebar */
+.right-sidebar {
+  position: sticky;
+  top: 30px;
+}
+
+/* Reading Card */
+.reading-card {
+  background: #ffcc66;
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.reading-card img {
+  width: 110px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+.reading-card h3 {
+  margin: 6px 0 2px;
+}
+
+.reading-card .author {
+  font-size: 13px;
+  opacity: .85;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: .8;
+}
+
+/* Progress */
+.progress {
+  height: 6px;
+  background: rgba(0,0,0,.15);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0 14px;
+}
+
+.progress div {
+  height: 100%;
+  background: #1f2937;
+}
+
+/* Button */
+.reading-card button {
+  width: 100%;
+  background: #1f2937;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.reading-card button:hover {
+  background: #111827;
+}
