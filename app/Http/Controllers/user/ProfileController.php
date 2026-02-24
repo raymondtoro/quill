@@ -23,24 +23,30 @@ class ProfileController extends Controller
      * Update the user's profile info (name, email, phone, alamat).
      */
     public function update(Request $request)
-    {
-        $user = Auth::user();
+{
+    $user = Auth::user();
 
-        $validated = $request->validate([
-            'name'   => 'sometimes|string|max:255',
-            'email'  => 'sometimes|email|max:255|unique:users,email,' . $user->id,
-            'phone'  => 'nullable|string|max:20',
-            'alamat' => 'nullable|string|max:1000',
-        ]);
+    $validated = $request->validate([
+        'username'     => 'sometimes|string|max:255',
+        'email'        => 'sometimes|email|max:255|unique:users,email,' . $user->id,
+        'nama_lengkap' => 'sometimes|required|string|max:255',
+        'alamat'       => 'nullable|string|max:1000',
+    ]);
 
-        $user->update($validated);
+    $user->update($validated);
 
+    // If the request expects JSON (AJAX)
+    if ($request->expectsJson()) {
         return response()->json([
             'success' => true,
             'message' => 'Profil berhasil diperbarui!',
             'user'    => $user,
         ]);
     }
+
+    // Otherwise, normal redirect for form submission
+    return redirect()->back()->with('success', 'Profil berhasil diperbarui!');
+}
 
     /**
      * Update the user's avatar/profile picture.

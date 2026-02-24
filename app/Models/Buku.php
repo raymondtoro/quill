@@ -12,9 +12,13 @@ class Buku extends Model
         'judul',
         'penulis',
         'tahun_terbit',
+        'isbn',
+        'penerbit',
+        'jumlah_halaman',
+        'bahasa',
+        'stok',
         'deskripsi',
         'gambar',
-        'jumlah_like',
         'kategori_id',
     ];
 
@@ -29,4 +33,15 @@ class Buku extends Model
     {
         return $this->belongsTo(Kategori::class, 'kategori_id');
     }
+    public function ulasan()
+    {
+        return $this->hasMany(Ulasan::class, 'buku_id');
+    }
+    public function koleksi()
+{
+    return $this->belongsToMany(Koleksi::class, 'koleksi_buku');
+}
+public function pinjaman() {
+    return $this->hasMany(Pinjaman::class);
+}
 }

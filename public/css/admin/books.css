@@ -1,0 +1,412 @@
+/* ================= RESET ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+    background: #f7f7f7;
+    color: #1f2937;
+}
+
+/* ================= LAYOUT ================= */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 80px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    height: 100vh;
+    z-index: 50;
+}
+
+/* CONTENT */
+.content {
+    margin-left: 80px;
+    padding: 32px;
+    width: calc(100% - 80px);
+    background: #fafafa;
+}
+
+/* ================= HEADER ================= */
+.page-header {
+    margin-bottom: 8px;
+}
+
+.page-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.page-header p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* ================= ACTION BAR ================= */
+.actions {
+    margin: 28px 0 16px;
+}
+
+.actions-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap; /* responsive */
+}
+
+/* SEARCH BOX */
+.search-box {
+    flex: 1; /* stretches */
+    min-width: 200px;
+    max-width: 400px;
+    position: relative; /* for live search dropdown */
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 18px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 36px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    outline: none;
+    background: #fff;
+}
+
+/* LIVE SEARCH RESULTS */
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 50;
+}
+
+.search-result-item {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.search-result-item:hover {
+    background: #f3f4f6;
+}
+
+/* BUTTONS (FAR RIGHT) */
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0; /* prevents shrinking */
+    margin-left: auto; /* pushes buttons to far right */
+}
+
+.btn-primary {
+    background: #f59e0b;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-primary:hover {
+    background: #d97706;
+}
+
+.btn-outline {
+    background: white;
+    border: 1px solid #e5e7eb;
+    padding: 10px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* SORT DROPDOWN */
+.sort-wrapper {
+    position: relative; /* required for dropdown positioning */
+}
+
+.sort-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    padding: 6px;
+    display: none;
+    min-width: 170px;
+    z-index: 20;
+}
+
+.sort-dropdown a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #374151;
+    text-decoration: none;
+}
+
+.sort-dropdown a:hover {
+    background: #f3f4f6;
+}
+
+/* ================= BOOK GRID ================= */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+    align-items: start; /* fixes bottom alignment */
+}
+
+/* RESPONSIVE GRID */
+@media (max-width: 1200px) {
+    .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= BOOK CARD ================= */
+.book-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 420px; /* ensures even row alignment */
+    justify-content: space-between;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.12);
+}
+
+/* COVER IMAGE */
+.cover {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 14px;
+    height: 250px;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BOOK INFO */
+.book-info {
+    flex-grow: 1; /* pushes card actions to bottom */
+    display: flex;
+    flex-direction: column;
+}
+
+.book-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.author {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* RATING */
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.stars i {
+    color: #f59e0b;
+    font-size: 16px;
+}
+
+.score {
+    font-size: 13px;
+    color: #374151;
+}
+
+/* CARD ACTIONS */
+.card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.btn-icon.edit {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.btn-icon.delete {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.btn-icon:hover {
+    filter: brightness(0.95);
+}
+
+/* EMPTY STATE */
+.empty-state {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ================= modals ================= */
+
+/* MODAL BASE STYLING */
+.modal {
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background: rgba(0,0,0,0.4);
+    display: none; /* hidden by default */
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* MODAL BOX */
+.modal-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+
+.modal.show .modal-box {
+    transform: translateY(0);
+}
+
+/* MODAL HEADINGS */
+.modal-box h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.modal-box p {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+/* MODAL ACTIONS */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-secondary {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: #f3f4f6;
+}
+
+.btn-danger {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    background: #dc2626;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* OPTIONAL: smooth fade for content inside modal (text, form) */
+.modal-box * {
+    transition: all 0.3s ease;
+}

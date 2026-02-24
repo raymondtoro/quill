@@ -1,0 +1,14 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+}
+
+/* space for sticky navbar */
+.page-content {
+    padding-top: 70px; /* adjust to navbar height */
+}

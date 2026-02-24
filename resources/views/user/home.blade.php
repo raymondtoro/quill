@@ -1,82 +1,137 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quill - Home</title>
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/user/home.css') }}">
-  <link rel="stylesheet" href="/css/partials/navbar.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-@include('partials.navbar')
+@extends('layouts.app')
+
+@section('title', 'Beranda')
+
+@push('styles')
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ asset('css/user/home.css') }}">
+<link rel="stylesheet" href="{{ asset('css/partials/navbar.css') }}">
+@endpush
+
+@section('content')
 <div class="container">
+    
+    <div class="main-layout">
 
-  <div class="main-layout">
+        <!-- KIRI -->
+        <div class="left-content">
 
-    <!-- LEFT -->
-    <div class="left-content">
+            <div class="hero">
+                <h1>Hai {{ Auth::user()->username }},</h1>
+                <h2>Kamu ingin membaca apa hari ini?</h2>
 
-      <!-- HERO -->
-      <div class="hero">
-        <h1>Hi John,</h1>
-        <h2>What do you feel like reading today?</h2>
+                <form action="{{ route('catalog') }}" method="GET" class="search-box">
+    <i class="bx bx-search"></i>
+    <input 
+        type="text" 
+        name="search"
+        placeholder="Cari buku..."
+        value="{{ request('search') }}"
+    >
+</form>
+            </div>
 
-        <div class="search-box">
-  <i class='bx bx-search'></i>
-  <input type="text" placeholder="Search books, genres, authors...">
+            <h3 class="explore-title">Mari Jelajahi Bersama!</h3>
+
+            @php
+    $activeFilter = $filter ?? 'semua';
+@endphp
+
+<div class="tabs">
+    <a href="{{ route('user.home', ['filter' => 'semua']) }}"
+       class="tab {{ $activeFilter == 'semua' ? 'active' : '' }}">Semua</a>
+
+    <a href="{{ route('user.home', ['filter' => 'populer']) }}"
+       class="tab {{ $activeFilter == 'populer' ? 'active' : '' }}">Populer</a>
+
+    <a href="{{ route('user.home', ['filter' => 'rekomendasi']) }}"
+       class="tab {{ $activeFilter == 'rekomendasi' ? 'active' : '' }}">Terbaru</a>
+
+    <a href="{{ route('user.home', ['filter' => 'disukai']) }}"
+       class="tab {{ $activeFilter == 'disukai' ? 'active' : '' }}">Paling Disukai</a>
 </div>
 
-      </div>
+            <!-- GRID -->
+            <div class="books">
+                @forelse ($books as $book)
+                    <a href="{{ route('bookdetail', $book->id) }}" class="book-card">
 
-      <!-- TABS -->
-      <h3 class="explore-title">Let's Explore Together!</h3>
+                        <img
+                            src="{{ $book->gambar
+                                ? asset('storage/'.$book->gambar)
+                                : asset('images/placeholder.png') }}"
+                            alt="{{ $book->judul }}"
+                        >
 
-      <div class="tabs">
-        <button class="tab active">All</button>
-        <button class="tab">Popular</button>
-        <button class="tab">Recommended</button>
-        <button class="tab">Most Favored</button>
-      </div>
+                        <!-- RATING -->
+<div class="stars">
+    @php
+        // Get average rating from ulasan table
+        $averageRating = $book->ulasan()->avg('rating') ?? 0; 
+        $averageRating = round($averageRating, 1);
 
-      <!-- BOOK GRID -->
-      <div class="books">
-        @for ($i = 0; $i < 8; $i++)
-          <div class="book-card">
-            <img src="https://picsum.photos/200/300?random={{ $i }}">
-            <div class="stars">★★★★★ <span>4.2</span></div>
-            <h4>The Last Horizon</h4>
-            <p>by Sarah Mitchell</p>
-          </div>
-        @endfor
-      </div>
+        $fullStars = floor($averageRating);
+        $halfStar = ($averageRating - $fullStars) >= 0.5;
+    @endphp
 
-    </div>
+    @for ($i = 1; $i <= 5; $i++)
+        @if ($i <= $fullStars)
+            <i class="bx bxs-star"></i>
+        @elseif ($i == $fullStars + 1 && $halfStar)
+            <i class="bx bxs-star-half"></i>
+        @else
+            <i class="bx bx-star"></i>
+        @endif
+    @endfor
 
-    <!-- RIGHT -->
-    <div class="right-sidebar">
-      <div class="reading-card">
-        <p class="label">Currently Reading</p>
+    <span>{{ $averageRating }}</span>
+</div>
 
-        <img src="https://picsum.photos/200/300?random=22">
+                        <h4>{{ $book->judul }}</h4>
+                        <p>oleh {{ $book->penulis }}</p>
 
-        <h3>Atomic Habits</h3>
-        <p class="author">by James Clear</p>
+                    </a>
+                @empty
+                    <p style="opacity:.6">Belum ada buku tersedia.</p>
+                @endforelse
+            </div>
 
-        <div class="stars">★★★★★</div>
-
-        <div class="progress">
-          <div style="width:68%"></div>
         </div>
 
-        <button>Continue Reading</button>
-      </div>
-    </div>
+        <div class="reading-card">
+    <p class="label">Sedang Dibaca</p>
 
-  </div>
+    @if($currentBook)
+        <img src="{{ $currentBook->gambar ? asset('storage/'.$currentBook->gambar) : asset('images/placeholder.png') }}" alt="{{ $currentBook->judul }}">
+        <h3>{{ $currentBook->judul }}</h3>
+        <p class="author">oleh {{ $currentBook->penulis }}</p>
 
+        {{-- ⭐ Rating --}}
+        @php
+            $averageRating = $currentBook->ulasan()->avg('rating') ?? 0;
+            $averageRating = round($averageRating, 1);
+            $fullStars = floor($averageRating);
+            $halfStar = ($averageRating - $fullStars) >= 0.5;
+        @endphp
+
+
+
+        {{-- 🎯 Button to reading page --}}
+        <a href="{{ route('user.riwayat', $currentBook->id) }}">
+            <button>Lihat Detail</button>
+        </a>
+    @else
+        {{-- Placeholder when no borrowed book --}}
+        
+        <h3>Tidak ada buku yang sedang dipinjam</h3>
+        <p class="author">—</p>
+
+        <a href="{{ route('catalog') }}">
+            <button>Cari Buku..</button>
+        </a>
+    @endif
 </div>
 
-</body>
-</html>
+    </div>
+</div>
+@endsection

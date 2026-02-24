@@ -1,0 +1,35 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fffaf3;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 80px;
+  height: 100vh;
+  z-index: 1000;
+  transition: width 0.3s ease;
+}
+
+.sidebar.open {
+  width: 220px;
+}
+
+/* MAIN CONTENT */
+.dashboard {
+  margin-left: 80px;
+  padding: 32px;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+/* when sidebar opens */
+.sidebar.open ~ .dashboard {
+  margin-left: 220px;
+}

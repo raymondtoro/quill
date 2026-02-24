@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Pinjaman;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -49,5 +50,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function koleksi()
+{
+    return $this->hasMany(Koleksi::class);
+}
+
+public function pinjaman()
+    {
+        return $this->hasMany(Pinjaman::class, 'user_id'); // make sure 'user_id' matches your FK
     }
 }

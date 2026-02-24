@@ -1,13 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
+/* ================= SIDEBAR ================= */
 .sidebar {
   font-family: 'Inter', sans-serif;
-  background: #fdfaff; /* putih keunguan */
-  width: 80px; /* default kecil */
+  background: #ffffff;
+  width: 80px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 2px 0 10px rgba(139, 76, 218, 0.1);
+  box-shadow: 2px 0 10px rgba(229, 142, 38, 0.15);
   padding: 20px 14px;
   position: fixed;
   top: 0;
@@ -22,29 +23,30 @@
   width: 220px;
 }
 
-/* Sidebar toggle button */
+/* ================= TOGGLE ================= */
 .sidebar-toggle {
   margin: 10px 0 20px 0;
   cursor: pointer;
   font-size: 1.4rem;
-  color: #1A3263;
+  color: #e58e26;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 42px;
   height: 42px;
-  background: #faf5ff;
+  background: #fffdf9;
   border-radius: 12px;
-  box-shadow: 0 1px 4px rgba(124, 58, 237, 0.08);
+  box-shadow: 0 1px 4px rgba(229, 142, 38, 0.18);
   transition: all 0.3s ease;
 }
+
 .sidebar-toggle:hover {
-  background: #ede9fe;
-  color: #11254d;
+  background: #fff6ea;
+  color: #d77f1d;
   transform: scale(1.05);
 }
 
-/* Sidebar navigation links */
+/* ================= NAV ================= */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
@@ -57,97 +59,108 @@
   padding: 12px 14px;
   font-size: 1rem;
   font-weight: 600;
-  color: #1A3263;
-  background: #faf5ff;
+  color: #d48a2c;
+  background: #fffaf3;
   border-radius: 12px;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 1px 4px rgba(124, 58, 237, 0.05);
+  box-shadow: 0 1px 4px rgba(229, 142, 38, 0.12);
   white-space: nowrap;
 }
+
 .nav-link i {
   font-size: 1.3rem;
   min-width: 28px;
   text-align: center;
 }
+
 .nav-link span {
   opacity: 0;
   visibility: hidden;
   margin-left: 10px;
   transition: all 0.25s ease;
 }
+
 .sidebar.open .nav-link span {
   opacity: 1;
   visibility: visible;
 }
 
-/* Hover & Active states */
+/* Hover & Active */
 .nav-link:hover {
-  background: #ede9fe;
-  color: #122752;
+  background: #fff0db;
+  color: #e58e26;
   transform: translateX(4px);
-  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.1);
-}
-.nav-link.active {
-  background: #1A3263;
-  color: #fff;
-  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.2);
+  box-shadow: 0 2px 8px rgba(229, 142, 38, 0.22);
 }
 
-/* Sidebar bottom (Logout button) */
+.nav-link.active {
+  background: #e58e26;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(229, 142, 38, 0.35);
+}
+
+/* ================= LOGOUT ================= */
 .sidebar-bottom {
   margin-top: auto;
   margin-bottom: 40px;
   padding-top: 20px;
-  border-top: 1px solid #f0e7ff;
+  border-top: 1px solid #ffecec;
 }
+
 .sidebar-bottom a {
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 1rem;
   font-weight: 600;
-  color: #b91c1c;
-  background: #fef2f2;
+  color: #b45309;
+  background: #ffdddd;
   border-radius: 12px;
   padding: 12px 14px;
   transition: all 0.3s ease;
   text-decoration: none;
 }
+
 .sidebar-bottom a i {
   min-width: 28px;
   text-align: center;
 }
+
 .sidebar-bottom span {
   opacity: 0;
   visibility: hidden;
   transition: all 0.25s ease;
 }
+
 .sidebar.open .sidebar-bottom span {
   opacity: 1;
   visibility: visible;
 }
+
 .sidebar-bottom a:hover {
-  background: #fee2e2;
-  color: #dc2626;
+  background: #fde4e4;
+  color: #9a3412;
   transform: translateX(4px);
 }
-/* Modal Overlay */
+
+/* ================= MODAL ================= */
 .modal {
-  display: none; 
-  position: fixed; 
-  z-index: 1000; 
-  left: 0; top: 0;
-  width: 100%; height: 100%;
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
   background: rgba(0,0,0,0.5);
-  justify-content: center; 
+  justify-content: center;
   align-items: center;
   animation: fadeIn 0.3s ease;
 }
 
-/* Modal Box */
 .modal-content {
-  background: #fff;
+  background: #ffffff;
   padding: 25px 30px;
   border-radius: 16px;
   text-align: center;
@@ -159,19 +172,18 @@
   animation: slideUp 0.3s ease forwards;
 }
 
-/* Slide-up effect */
+/* Animations */
 @keyframes slideUp {
   from { transform: translateY(20px); opacity: 0; }
   to   { transform: translateY(0); opacity: 1; }
 }
 
-/* Fade-in overlay */
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
-/* Modal Actions */
+/* ================= MODAL ACTIONS ================= */
 .modal-actions {
   margin-top: 20px;
   display: flex;
@@ -188,8 +200,20 @@
   transition: 0.2s ease;
 }
 
-.btn.cancel { background: #e5e7eb; color: #374151; }
-.btn.cancel:hover { background: #d1d5db; }
+.btn.cancel {
+  background: #e5e7eb;
+  color: #374151;
+}
 
-.btn.confirm { background: #ef4444; color: #fff; }
-.btn.confirm:hover { background: #dc2626; }
+.btn.cancel:hover {
+  background: #d1d5db;
+}
+
+.btn.confirm {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn.confirm:hover {
+  background: #dc2626;
+}

@@ -66,25 +66,40 @@ body {
   margin: 22px 0 12px;
 }
 
-/* Tabs */
+/* Tabs Container */
 .tabs {
   display: flex;
+  flex-wrap: wrap; /* allow wrapping on smaller screens */
   gap: 12px;
   margin-bottom: 20px;
 }
 
+/* Individual Tab */
 .tab {
-  padding: 8px 16px;
+  padding: 8px 18px;
   border-radius: 20px;
   border: none;
   background: #f3f4f6;
-  cursor: pointer;
+  color: #374151; /* slightly darker text */
   font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  min-width: 80px;
+  text-decoration: none;
+}
+
+.tab:hover {
+  background: #dadada; /* lighter yellow on hover */
+  color: #1f2937;
 }
 
 .tab.active {
-  background: #f59e0b;
-  color: white;
+  background: #f59e0b; /* main yellow for active tab */
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 /* Book Grid */
@@ -102,11 +117,17 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-decoration: none;
+  color: inherit;
   transition: .25s ease;
 }
 
-.book-card:hover {
-  transform: translateY(-6px);
+.book-card:hover,
+.book-card:focus,
+.book-card:active {
+    text-decoration: none;
+    color: inherit;
+    transform: translateY(-6px);
   box-shadow: 0 12px 30px rgba(0,0,0,0.08);
 }
 
