@@ -166,10 +166,8 @@
 
                         <td>
     <span class="badge 
-        @if($p->status === 'pending') pending
-        @elseif($p->status === 'disetujui') success
+        @if($p->status === 'disetujui') success
         @elseif($p->status === 'dikembalikan') info
-        @elseif($p->status === 'ditolak') reject
         @endif
     ">
         {{ ucfirst($p->status) }}
@@ -480,7 +478,10 @@ function downloadAllPDF(){
                 }
             </style>
         </head>
-        <body>${content}</body>
+       <body>
+    <h2>Riwayat Peminjaman Pengguna</h2>
+    ${content}
+</body>
         </html>
     `);
 

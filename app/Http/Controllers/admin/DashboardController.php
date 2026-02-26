@@ -25,9 +25,10 @@ class DashboardController extends Controller
 
     // ✅ SAME MODEL AS USER RIWAYAT
     $riwayat = Pinjaman::with(['user','buku'])
-        ->latest()
-        ->paginate(5);
-
+    ->whereIn('status', ['disetujui','dikembalikan'])
+    ->latest()
+    ->paginate(10);
+    
     return view('admin.dashboard', compact(
         'totalBuku',
         'totalPetugas',

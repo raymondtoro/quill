@@ -43,7 +43,7 @@
                     <img
     src="{{ data_get($notif->data,'avatar')
         ? asset('storage/'.data_get($notif->data,'avatar'))
-        : asset('assets/default-avatar.png') }}"
+        : asset('assets/default.png') }}"
     class="notif-avatar"
 >
 
@@ -85,7 +85,7 @@
                 <a href="{{ route('user.profile') }}" class="avatar-btn">
                     <img src="{{ auth()->user()->avatar
                         ? asset('storage/' . auth()->user()->avatar)
-                        : asset('assets/default-avatar.png') }}">
+                        : asset('assets/default.png') }}">
                 </a>
             @else
                 <a href="{{ route('login') }}" class="login-btn">Login</a>

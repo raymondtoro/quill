@@ -22,13 +22,9 @@ $user = auth()->user();
                 <form action="{{ route('user.profile.update-avatar') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <label for="avatar-upload">
-                        <img
-                            id="avatar-preview"
-                            src="{{ $user->avatar 
-                                ? asset('storage/'.$user->avatar) 
-                                : asset('assets/default-avatar.png') }}"
-                            alt="Avatar"
-                        />
+                        <img id="avatarPreview"
+                         src="{{ $user->avatar ? asset('storage/' . $user->avatar) : asset('assets/default.png') }}"
+                         alt="Avatar">
                         <div class="overlay"><i class='bx bx-camera'></i></div>
                     </label>
                     <input type="file" name="avatar" id="avatar-upload" accept="image/*" hidden>
